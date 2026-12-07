@@ -10,7 +10,7 @@ Abra uma issue privada pelo recurso **Security → Report a vulnerability** dest
 
 | Incluído | Fora do escopo |
 |---|---|
-| `index.html`, `app.js`, `style.css`, `cabos.json` | Infraestrutura do GitHub Pages, do cdnjs e do Google Fonts |
+| `index.html`, `app.js`, `dados.js`, `style.css`, `cabos.json` | Infraestrutura do GitHub Pages, do cdnjs e do Google Fonts |
 | Carregamento de dependências externas | Segurança do navegador e do sistema do visitante |
 | Configuração do GitHub Pages e do GitHub Actions | DNS e Cloudflare do domínio `guilhermefernandes.dev` |
 
@@ -33,14 +33,14 @@ Cada achado também é classificado como **confirmado** (verificado com teste), 
 | 1 | O endereço `github.io` redirecionava (301) para `redes.guilhermefernandes.dev`, que não tem registro DNS. O site estava fora do ar para todos. | CRÍTICO (disponibilidade) | Confirmado com `curl` e `nslookup` | **Corrigido:** domínio próprio removido até o DNS existir |
 | 2 | Three.js carregado do cdnjs sem SRI. Se o CDN fosse comprometido, o código alterado rodaria no site. | MÉDIO | Potencial | **Corrigido:** `integrity` sha512 + `crossorigin="anonymous"`, hash conferido no CI |
 | 3 | Sem Content Security Policy. Qualquer XSS futuro rodaria sem barreira. | MÉDIO | Confirmado (ausência) | **Corrigido:** CSP por meta tag, sem `unsafe-inline` e sem `unsafe-eval` |
-| 4 | JavaScript e CSS inline, o que impedia uma CSP rígida | BAIXO | Confirmado | **Corrigido:** movidos para `app.js` e `style.css` |
+| 4 | JavaScript e CSS inline, o que impedia uma CSP rígida | BAIXO | Confirmado | **Corrigido:** movidos para `app.js`, `dados.js` e `style.css` |
 | 5 | 4 usos de `innerHTML`, todos com texto fixo (sem dado externo) | BAIXO | Potencial | **Corrigido:** trocados por `textContent` e `createElement` |
 | 6 | `cabos.json` usado sem validação. Um arquivo corrompido quebraria o globo sem aviso claro. | BAIXO | Potencial | **Corrigido:** validação de tipos, faixas de lat/lon, nulos, listas vazias, duplicados e tamanho |
 | 7 | `fetch` sem tempo limite e aceitando redirecionamento | BAIXO | Potencial | **Corrigido:** 15 s de limite, `redirect: 'error'`, checagem de `content-type` |
 | 8 | Sem tratamento de erro global nem de perda do contexto WebGL | BAIXO | Confirmado | **Corrigido:** monitor local de erros e aviso na tela |
 | 9 | Link externo sem `rel="noreferrer"` | INFORMATIVO | Confirmado | **Corrigido** |
 | 10 | HTTPS não era obrigatório nas configurações do Pages | BAIXO | Confirmado (`https_enforced: false`) | **Corrigido:** HTTPS obrigatório ativado |
-| 11 | Publicação enviava o repositório inteiro, inclusive README e arquivos de trabalho | INFORMATIVO | Confirmado | **Corrigido:** o workflow publica só os 5 arquivos do site |
+| 11 | Publicação enviava o repositório inteiro, inclusive README e arquivos de trabalho | INFORMATIVO | Confirmado | **Corrigido:** o workflow publica só os 6 arquivos do site |
 | 12 | Three.js r128 é de 2021 e não recebe mais correções | BAIXO | Confirmado | **Pendente** (ver abaixo) |
 | 13 | Google Fonts não permite SRI (o CSS muda por navegador) | INFORMATIVO | Confirmado | **Aceito:** restrito pela CSP a `fonts.googleapis.com` e `fonts.gstatic.com` |
 

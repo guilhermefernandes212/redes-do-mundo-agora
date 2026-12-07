@@ -168,7 +168,7 @@ PERIGOSOS = {
 
 
 def validar_codigo():
-    for nome in ("index.html", "app.js", "style.css"):
+    for nome in ("index.html", "app.js", "dados.js", "style.css"):
         texto = (RAIZ / nome).read_text(encoding="utf-8")
         for m in re.finditer(r"http://[^\s\"')]+", texto):
             if not m.group(0).startswith("http://www.w3.org/"):

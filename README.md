@@ -38,6 +38,7 @@ Globo 3D interativo que mostra a infraestrutura física da internet: os **714 ca
 |---|---|
 | `index.html` | Estrutura da página, CSP e carregamento das bibliotecas |
 | `app.js` | Globo 3D, validação de `cabos.json`, tráfego e relógios |
+| `dados.js` | Nomes e posições dos países e máscara dos continentes |
 | `style.css` | Visual da página |
 | `cabos.json` | Cabos e estações da TeleGeography |
 | `SECURITY.md` | Auditoria de segurança, limitações e como atualizar |

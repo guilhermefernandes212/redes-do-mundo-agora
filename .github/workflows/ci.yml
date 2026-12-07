@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "22"
       - name: Sintaxe do JavaScript
-        run: node --check app.js
+        run: node --check app.js && node --check dados.js
       - name: cabos.json, CSP, SRI e padrões perigosos
         run: python -I .github/scripts/validar_site.py .
 
@@ -71,7 +71,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Regras de JavaScript, XSS e auditoria
-        run: semgrep scan --config p/javascript --config p/xss --config p/security-audit --metrics=off --error app.js index.html
+        run: semgrep scan --config p/javascript --config p/xss --config p/security-audit --metrics=off --error app.js dados.js index.html
 
   publicar:
     name: Publicar no GitHub Pages
@@ -92,7 +92,7 @@ jobs:
       - name: Separar só os arquivos públicos
         run: |
           mkdir _site
-          cp index.html app.js style.css cabos.json capa.jpg _site/
+          cp index.html app.js dados.js style.css cabos.json capa.jpg _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
