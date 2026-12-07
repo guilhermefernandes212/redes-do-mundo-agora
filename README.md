@@ -49,3 +49,4 @@ Depois abra `http://localhost:8000`.
 - Cabos e estações: [TeleGeography Submarine Cable Map](https://www.submarinecablemap.com), licença CC BY-SA 4.0
 - Continentes: [Natural Earth](https://www.naturalearthdata.com), via [world-atlas](https://github.com/topojson/world-atlas)
 - Biblioteca 3D: [Three.js](https://threejs.org), licença MIT
+- Nomes e posições dos países: [world-countries](https://github.com/mledoze/countries), licença ODbL
