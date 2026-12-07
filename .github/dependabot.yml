@@ -1,0 +1,12 @@
+# O site não tem package.json: a única biblioteca (Three.js) vem do CDN com
+# versão fixa e SRI, e é atualizada à mão (ver SECURITY.md). O Dependabot
+# cuida das versões das GitHub Actions, fixadas por hash de commit.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

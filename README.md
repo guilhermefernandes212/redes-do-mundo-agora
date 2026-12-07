@@ -2,7 +2,7 @@
 
 ![Globo 3D com os cabos submarinos do mundo](capa.jpg)
 
-**Ver ao vivo:** https://redes.guilhermefernandes.dev
+**Ver ao vivo:** https://guilhermefernandes212.github.io/redes-do-mundo-agora/
 
 Globo 3D interativo que mostra a infraestrutura física da internet: os **714 cabos submarinos reais** que ligam os continentes, as **1.930 estações** onde eles chegam em terra e o **dia e a noite do horário atual**. O tráfego de dados aparece como pacotes percorrendo os cabos e segue o relógio real: há mais movimento nas regiões onde é dia neste momento.
 
@@ -32,6 +32,16 @@ Globo 3D interativo que mostra a infraestrutura física da internet: os **714 ca
 | Dia e noite | Posição real do sol no momento |
 | Mensagens e pacotes | **Simulados.** Não existe fonte pública com o tráfego de todas as redes do mundo; a quantidade segue o horário real de cada região |
 
+## Arquivos
+
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | Estrutura da página, CSP e carregamento das bibliotecas |
+| `app.js` | Globo 3D, validação de `cabos.json`, tráfego e relógios |
+| `style.css` | Visual da página |
+| `cabos.json` | Cabos e estações da TeleGeography |
+| `SECURITY.md` | Auditoria de segurança, limitações e como atualizar |
+
 ## Como rodar
 
 A página carrega `cabos.json` com `fetch`, então ela precisa ser servida por um servidor e não aberta direto do disco:
@@ -40,11 +50,15 @@ A página carrega `cabos.json` com `fetch`, então ela precisa ser servida por u
 python -m http.server 8000
 ```
 
-Depois abra `http://localhost:8000`.
+Depois abra `http://localhost:8000`. Para conferir os arquivos antes de enviar:
+
+```
+python .github/scripts/validar_site.py .
+```
 
 ## Publicar
 
-É um site estático: basta enviar `index.html` e `cabos.json` (junto com `capa.jpg` e este README) para o **GitHub Pages**, a **Netlify** ou a **Vercel**.
+Cada envio para `main` passa pelas verificações do GitHub Actions (validação dos arquivos, hash do Three.js, busca de segredos) e, se tudo passar, é publicado no GitHub Pages. Detalhes em [SECURITY.md](SECURITY.md).
 
 ## Créditos
 
