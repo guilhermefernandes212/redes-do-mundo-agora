@@ -8,6 +8,7 @@ Globo 3D interativo que mostra a infraestrutura física da internet: os **714 ca
 
 - Globo 3D em WebGL com os continentes desenhados em pontos, girando sozinho e controlado pelo arraste do mouse ou do dedo
 - Mapa real de cabos submarinos e estações de chegada
+- Nomes de 188 países em português, com os rótulos escondidos quando se sobrepõem ou estão no lado de trás do globo
 - Iluminação calculada a partir da posição real do sol (data e hora UTC), atualizada a cada minuto
 - Tráfego simulado e ponderado pelo horário local de cada região e pelo comprimento de cada cabo
 - Contador de mensagens em trânsito, relógio local e UTC, e lista dos cabos com tráfego no momento
