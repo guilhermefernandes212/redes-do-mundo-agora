@@ -70,8 +70,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Regras de JavaScript e HTML
-        run: semgrep scan --config p/javascript --config p/html --metrics=off --error app.js index.html
+      - name: Regras de JavaScript, XSS e auditoria
+        run: semgrep scan --config p/javascript --config p/xss --config p/security-audit --metrics=off --error app.js index.html
 
   publicar:
     name: Publicar no GitHub Pages

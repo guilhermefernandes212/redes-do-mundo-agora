@@ -52,9 +52,9 @@ O GitHub Pages **não permite definir cabeçalhos HTTP próprios**. Por isso:
 
 | Cabeçalho | Situação |
 |---|---|
-| `Strict-Transport-Security` | Enviado pelo GitHub em `*.github.io` (`max-age=31556952`). Com domínio próprio, depende de HTTPS obrigatório no Pages. Não existe forma válida por meta tag. |
+| `Strict-Transport-Security` | Enviado pelo GitHub em `*.github.io` (`max-age=31556952`, conferido com `curl -I` após a publicação). Com domínio próprio, depende de HTTPS obrigatório no Pages. Não existe forma válida por meta tag. |
 | `Content-Security-Policy` | Aplicado por `<meta http-equiv>`. Funciona para scripts, estilos, fontes, imagens e conexões. |
-| `X-Content-Type-Options: nosniff` | Enviado pelo próprio GitHub Pages. |
+| `X-Content-Type-Options: nosniff` | **Não enviado** pelo GitHub Pages (conferido com `curl -I`). Não existe versão em meta tag. O risco é baixo: o Pages envia `Content-Type` correto para `.js`, `.css` e `.json`, e não há upload de arquivos. |
 | `Referrer-Policy` | Aplicado por `<meta name="referrer">`, que é a forma oficial em HTML. |
 | `Permissions-Policy` | **Não aplicado.** Não existe versão em meta tag. |
 | `Cross-Origin-Opener-Policy` | **Não aplicado.** Não existe versão em meta tag. |
@@ -67,6 +67,7 @@ Os cabeçalhos que faltam **não foram simulados com meta tags**, porque o naveg
 ```
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 Content-Security-Policy: (a mesma da meta tag) ; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 Cross-Origin-Opener-Policy: same-origin
 X-Frame-Options: DENY
@@ -91,7 +92,7 @@ Ou publique os mesmos arquivos no Cloudflare Pages com um arquivo `_headers`.
 | `ci.yml` → Validar arquivos | `node --check app.js`; estrutura e coordenadas de `cabos.json`; CSP sem `unsafe-*`; SRI nos scripts externos; nada inline; nada de `http://`, `eval` ou `innerHTML` | Sim |
 | `ci.yml` → Dependências | Baixa o Three.js do cdnjs e confere o hash com o `integrity` | Sim |
 | `ci.yml` → Gitleaks | Procura chaves e senhas em todo o histórico | Sim |
-| `ci.yml` → Semgrep | Regras de JavaScript e HTML | Não (informativo) |
+| `ci.yml` → Semgrep | Regras de JavaScript, XSS e auditoria de segurança | Não (informativo) |
 | `codeql.yml` | Análise do JavaScript com as consultas `security-extended`, toda semana e a cada push | Não (alertas na aba Security) |
 | `dependabot.yml` | Atualiza as versões das Actions | — |
 
@@ -121,7 +122,7 @@ Precisam de teste adicional: Safari e Firefox (só Chromium foi testado), aparel
 - **Three.js r128 antigo** (BAIXO). Não há vulnerabilidade conhecida explorável aqui, porque o site não carrega modelos nem texturas de terceiros. Atualizar exige trocar para a versão em módulo ES e testar o globo inteiro; isso não foi feito para não quebrar a animação.
 - **Dependência de CDNs externos** (BAIXO). O SRI impede código alterado, mas se o cdnjs cair o globo não aparece. Alternativa: copiar `three.min.js` para o repositório.
 - **Google Fonts sem SRI** (INFORMATIVO). Só pode entregar CSS e fontes, por causa da CSP. Também revela o IP do visitante ao Google; para evitar, hospede a fonte no repositório.
-- **Cabeçalhos ausentes** (BAIXO): Permissions-Policy, COOP e proteção contra iframe, até o site passar por um proxy.
+- **Cabeçalhos ausentes** (BAIXO): X-Content-Type-Options, Permissions-Policy, COOP e proteção contra iframe, até o site passar por um proxy.
 
 ## Como atualizar com segurança
 
