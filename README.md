@@ -2,6 +2,8 @@
 
 ![Globo 3D com os cabos submarinos do mundo](capa.jpg)
 
+**Ver ao vivo:** https://redes.guilhermefernandes.dev
+
 Globo 3D interativo que mostra a infraestrutura física da internet: os **714 cabos submarinos reais** que ligam os continentes, as **1.930 estações** onde eles chegam em terra e o **dia e a noite do horário atual**. O tráfego de dados aparece como pacotes percorrendo os cabos e segue o relógio real: há mais movimento nas regiões onde é dia neste momento.
 
 ## Funcionalidades
